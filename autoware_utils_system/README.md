@@ -9,5 +9,6 @@ It is extensively used in the Autoware project to handle common tasks such as pe
 ## Design
 
 - **`backtrace.hpp`**: Prints backtraces for debugging.
+- **`get_package_share_path.hpp`**: Finds the share directory of a package. Works on Humble, Jazzy and Lyrical.
 - **`lru_cache.hpp`**: Implements an LRU (Least Recently Used) cache.
 - **`stop_watch.hpp`**: Measures elapsed time for profiling.
