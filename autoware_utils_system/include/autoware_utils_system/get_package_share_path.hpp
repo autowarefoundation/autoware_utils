@@ -22,8 +22,9 @@ namespace autoware_utils_system
 {
 
 /// Same as ament_index_cpp::get_package_share_path, which Humble does not have.
-/// Remove this function when Humble support ends, and call the ament_index_cpp one.
+/// Jazzy has it only since ament_index_cpp 1.8.4.
 /// \throws ament_index_cpp::PackageNotFoundError when the package is not found.
+///   The exception is declared in <ament_index_cpp/get_package_prefix.hpp>.
 std::filesystem::path get_package_share_path(const std::string & package_name);
 
 }  // namespace autoware_utils_system

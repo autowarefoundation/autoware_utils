@@ -22,8 +22,8 @@
 
 TEST(TestGetPackageSharePath, KnownPackage)
 {
-  const auto path = autoware_utils_system::get_package_share_path("rclcpp");
-  EXPECT_EQ(path.filename(), "rclcpp");
+  const auto path = autoware_utils_system::get_package_share_path("ament_index_cpp");
+  EXPECT_EQ(path.filename(), "ament_index_cpp");
   EXPECT_TRUE(std::filesystem::exists(path / "package.xml"));
 }
 
