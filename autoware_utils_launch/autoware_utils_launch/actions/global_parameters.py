@@ -44,8 +44,8 @@ class GlobalParameters(Action):
         paths = paths if type(paths) is list else [paths]
         paths = [pathlib.Path(path) for path in paths]
 
-        # If the file does not exist, leave it to exception handling.
-        global_params = context.launch_configurations.get("global_params", [])
+        # A scoped GroupAction shares the inherited list with its parent.
+        global_params = context.launch_configurations.get("global_params", []).copy()
         for path in paths:
             with path.open("r") as fp:
                 params = yaml.safe_load(fp)["/**"]["ros__parameters"]
