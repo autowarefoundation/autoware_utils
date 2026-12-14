@@ -2,6 +2,13 @@
 Changelog for package autoware_utils_logging
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* refactor: replace ament_target_dependencies with target_link_libraries (`#132 <https://github.com/autowarefoundation/autoware_utils/issues/132>`_)
+  ROS 2 Lyrical removed ament_target_dependencies(). The test of autoware_utils_logging was the only call in this repository.
+  The test now links ${rclcpp_TARGETS} and ${logging_demo_TARGETS} with target_link_libraries(). Both packages export CMake targets on Humble, Jazzy and Lyrical. The call keeps the plain signature, because ament_add_ros_isolated_gtest() also uses it for the test target.
+* Contributors: Mete Fatih Cırıt
+
 1.11.0 (2026-09-17)
 -------------------
 
