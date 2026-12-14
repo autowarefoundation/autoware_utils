@@ -2,7 +2,7 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>autoware_utils_launch</name>
-  <version>1.11.0</version>
+  <version>1.12.0</version>
   <description>The autoware_utils_launch package</description>
   <maintainer email="isamu.takagi@tier4.jp">Takagi, Isamu</maintainer>
 

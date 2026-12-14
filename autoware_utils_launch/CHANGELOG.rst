@@ -2,8 +2,8 @@
 Changelog for package autoware_utils_launch
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.12.0 (2026-12-14)
+-------------------
 * fix: to be consistent version in all package.xml(s)
 * feat(autoware_utils_launch): remove current-ros-namespace substitution (`#125 <https://github.com/autowarefoundation/autoware_utils/issues/125>`_)
 * fix(autoware_utils_launch): install actions and substitutions subpack… (`#124 <https://github.com/autowarefoundation/autoware_utils/issues/124>`_)
