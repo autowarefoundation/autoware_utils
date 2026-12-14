@@ -2,6 +2,9 @@
 Changelog for package autoware_utils_tf
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+1.12.0 (2026-12-14)
+-------------------
+
 1.11.0 (2026-09-17)
 -------------------
 * feat(autoware_utils_tf): templatize SelfPoseListener on the node type (`#121 <https://github.com/autowarefoundation/autoware_utils/issues/121>`_)
