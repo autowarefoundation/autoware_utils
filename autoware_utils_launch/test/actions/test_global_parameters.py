@@ -16,10 +16,13 @@ import io
 import pathlib
 
 from launch import LaunchContext
+from launch.actions import GroupAction
+from launch.actions import OpaqueFunction
 from launch.actions import PopLaunchConfigurations
 from launch.actions import PushLaunchConfigurations
 from launch.frontend import Parser
 from launch.substitutions import TextSubstitution
+from launch.utilities import visit_all_entities_and_collect_futures
 import pytest
 
 from autoware_utils_launch.actions import GlobalParameters
@@ -72,6 +75,31 @@ def test_params_are_scoped():
     assert context.launch_configurations == {"global_params": PARAM_DATA_1}
     pop_conf.execute(context)
     assert context.launch_configurations == {}
+
+
+def test_groups_restore_inherited_params():
+    context = LaunchContext()
+    GlobalParameters(PARAM_FILE_1).execute(context)
+    observed = []
+
+    def record_params(context):
+        observed.append(context.launch_configurations["global_params"].copy())
+
+    nested = GroupAction([GlobalParameters(PARAM_FILE_1), OpaqueFunction(function=record_params)])
+    child = GroupAction(
+        [GlobalParameters(PARAM_FILE_2), nested, OpaqueFunction(function=record_params)]
+    )
+    sibling = GroupAction([OpaqueFunction(function=record_params)])
+
+    visit_all_entities_and_collect_futures(child, context)
+    visit_all_entities_and_collect_futures(sibling, context)
+
+    assert observed == [
+        PARAM_DATA_1 + PARAM_DATA_2 + PARAM_DATA_1,
+        PARAM_DATA_1 + PARAM_DATA_2,
+        PARAM_DATA_1,
+    ]
+    assert context.launch_configurations["global_params"] == PARAM_DATA_1
 
 
 def test_frontend_xml():
