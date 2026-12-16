@@ -33,4 +33,13 @@
     - source: codecov.yaml
     - source: setup.cfg
     - source: .github/workflows/build-and-test.yaml
+      # Copy the Jazzy list item and its three-line matrix entry until the templates include Lyrical.
+      post-commands: &add-lyrical |
+        if ! grep -q 'rosdistro: lyrical' {dest}; then
+          sed -i '
+            /- jazzy$/ { p; s/jazzy/lyrical/; }
+            /- rosdistro: jazzy$/ { N; N; p; s/jazzy/lyrical/g; }
+          ' {dest}
+        fi
     - source: .github/workflows/build-and-test-differential.yaml
+      post-commands: *add-lyrical
