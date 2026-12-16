@@ -2,8 +2,8 @@
 Changelog for package autoware_utils_image_transport
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.13.0 (2026-12-16)
+-------------------
 * feat(autoware_utils_image_transport): add portable image publishers and subscribers (`#136 <https://github.com/autowarefoundation/autoware_utils/issues/136>`_)
   Select each image_transport overload from its signature and preserve the history conversion for discovered QoS profiles.
 * Contributors: Mete Fatih Cırıt

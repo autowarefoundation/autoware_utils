@@ -2,8 +2,8 @@
 Changelog for package autoware_utils_launch
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+1.13.0 (2026-12-16)
+-------------------
 * fix(autoware_utils_launch): keep global parameters in scope (`#135 <https://github.com/autowarefoundation/autoware_utils/issues/135>`_)
 * Contributors: Mete Fatih Cırıt
 
