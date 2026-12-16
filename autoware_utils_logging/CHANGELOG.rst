@@ -2,6 +2,9 @@
 Changelog for package autoware_utils_logging
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+
 1.12.0 (2026-12-14)
 -------------------
 * refactor: replace ament_target_dependencies with target_link_libraries (`#132 <https://github.com/autowarefoundation/autoware_utils/issues/132>`_)
